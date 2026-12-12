@@ -1,28 +1,95 @@
+![Cross-Axis Table — opposing row and column headers connected at a selected intersection](docs/assets/cross-axis.svg)
+
 # Cross-Axis Table
 
-A relational table component inspired by opposing directional row and column geometry. Native table semantics, React 19, TypeScript, TanStack Table v8 and shadcn/ui-compatible semantic Zinc variables. No graph renderer.
+A React table component built around an experiment in directional geometry. Row identifiers point toward a shared junction, column headers face the opposing direction, and an orthogonal connector traces the relationship between a row and a column.
 
-## Run
+The original geometry was drawn in Illustrator. The implementation preserves the directional forms while retaining the structure of an HTML table. Hovering previews an intersection; selecting a cell retains its identity through sorting, filtering and pagination.
+
+## Run locally
 
 ```sh
+git clone https://github.com/thelabcorner/cross-axis-table.git
+cd cross-axis-table
 bun install
 bun run dev
+```
+
+The demonstration runs at [127.0.0.1:4179](http://127.0.0.1:4179) using sample infrastructure telemetry.
+
+## Component
+
+Copy [src/cross-axis](src/cross-axis) into a React project and install its dependencies:
+
+```sh
+bun add @tanstack/react-table@8.21.3 lucide-react
+```
+
+```tsx
+import { CrossAxisTable } from "./cross-axis"
+import type { CrossAxisColumn } from "./cross-axis"
+
+type Service = { id: string; name: string; cpu: number }
+
+const columns: CrossAxisColumn<Service>[] = [
+  {
+    id: "cpu",
+    label: "CPU usage",
+    unit: "Percent",
+    accessor: (row) => row.cpu,
+    format: (value) => Number(value).toFixed(1) + "%",
+    align: "right",
+  },
+]
+
+const services: Service[] = [
+  { id: "auth", name: "Auth service", cpu: 12.4 },
+  { id: "gateway", name: "API gateway", cpu: 64.8 },
+]
+
+export function Services() {
+  return (
+    <CrossAxisTable
+      data={services}
+      columns={columns}
+      getRowId={(row) => row.id}
+      getRowLabel={(row) => row.name}
+      title="Service telemetry"
+      defaultSelection={{ rowId: "gateway", columnId: "cpu" }}
+    />
+  )
+}
+```
+
+Column definitions accept custom accessors, formatting, noninteractive cell rendering, units, widths, alignment and sorting configuration. Row and column IDs must be unique and stable.
+
+Selection and compact mode can be controlled through their corresponding props and change callbacks, or left to the component. The selected value remains available in the footer when its row is filtered out or on another page.
+
+## Implementation
+
+TanStack Table handles the client-side data model. CSS draws the directional headers, and a single pointer-transparent SVG draws the connector using measured positions in the table's coordinate space. A ResizeObserver keeps the route aligned with the layout.
+
+The component uses shadcn/ui semantic color variables and works with light and dark Zinc themes. Tailwind is not required at runtime. Older shadcn themes that store raw HSL channels can supply resolved colors through the component's `--xa-*` variables.
+
+Compact mode removes the junction geometry without removing the data. Narrow containers enable the compact layout automatically and allow horizontal scrolling within the table.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| Arrow keys | Navigate visible cells |
+| Home / End | Navigate to the first / last column |
+| Ctrl + Home / End | Navigate to the first / last visible cell |
+| Enter / Space | Toggle selection |
+| Escape | Clear selection |
+
+## Development
+
+```sh
 bun run build
 bun run test
 bunx playwright install chromium
 bun run test:e2e
 ```
 
-The component is in src/cross-axis/. Copy that directory into a React project with React, lucide-react and @tanstack/react-table 8.21.3. Import CrossAxisTable from cross-axis-table.tsx. It uses CSS rather than requiring Tailwind at runtime. For shadcn v4 themes, semantic CSS color variables are consumed directly. Older HSL-channel-only themes must provide actual color values via the --xa-* overrides.
-
-## Contract
-
-Define typed columns with a unique stable id, label, primitive accessor, optional unit, format (accessible text and inspector), render (noninteractive presentation only), width, alignment and sortable flag. Supply stable unique row ids and label functions. Memoize column definitions and callbacks in consuming applications. The optional controlled selection and compact props pair with callbacks; otherwise state is internal. Selection is identity-based, not position-based. Filter searches labels, descriptions and primitive values. Client pagination bounds the rendered rows to 100. Sorting is single-column, cycling ascending, descending and original order. The selected intersection persists across page navigation, filtering and sorting; the footer identifies hidden intersections if the record still exists. Escape clears selection while preserving keyboard focus. Arrow keys, Home/End and Ctrl+Home/End navigate visible cells; Enter/Space toggle the focused cell. Header buttons select a dimension or row; separate sort buttons avoid conflating sorting with selection.
-
-## Rendering
-
-Native table, scope headers, button semantics, aria-sort and aria-pressed. One pointer-transparent SVG route measured in the table's coordinate space; ResizeObserver redraws after resizing. The rail and gutter are reserved layout regions. Compact mode or a narrow container hides the route and geometry without hiding data. Horizontal overflow stays inside the component.
-
-## Boundaries
-
-Client-side data model; no server pagination, editable cells, drag resizing, virtualization or grouped headers yet. Page sizes are capped by design. The demo is synthetic telemetry, not live infrastructure. This is an initial reusable implementation, not a certified accessibility or performance benchmark.
+The current implementation supports client-side filtering, single-column sorting and pagination with up to 100 rendered rows per page. Server-side pagination, virtualization, editable cells and grouped headers are outside the current component contract.

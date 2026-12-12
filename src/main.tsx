@@ -1,6 +1,6 @@
 import { StrictMode, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { Moon, Sun, Activity } from "lucide-react"
+import { Moon, Sun } from "lucide-react"
 import { CrossAxisTable } from "./cross-axis/cross-axis-table"
 import type { CrossAxisColumn } from "./cross-axis/cross-axis-table"
 import "./demo.css"
@@ -28,10 +28,9 @@ const getDesc = (row:Service)=>row.id
 function App() {
   const [dark,setDark] = useState(true)
   return <div className="demo-shell" data-theme={dark?"dark":"light"}>
-    <header className="demo-header"><div className="demo-brand"><span className="demo-logo"><Activity size={17}/></span><div>Cross-Axis <small>COMPONENT LAB</small></div></div><button className="demo-theme" onClick={()=>setDark(!dark)} aria-label={dark?"Switch to light theme":"Switch to dark theme"}>{dark?<Sun size={17}/>:<Moon size={17}/>}</button></header>
-    <main className="demo-main"><div className="demo-intro"><span className="demo-kicker">DESIGN SYSTEM / DATA DISPLAY</span><h1>Data in two dimensions.</h1><p>A relational table with opposing directional axes and a dynamic intersection.</p></div>
-      <div className="demo-stats"><div><small>ACTIVE SERVICES</small><strong>08</strong></div><div><small>METRIC DIMENSIONS</small><strong>04</strong></div><div><small>ENVIRONMENT</small><strong className="demo-env"><i/>Production</strong></div></div>
-      <CrossAxisTable data={data} columns={columns} getRowId={getId} getRowLabel={getLabel} getRowDescription={getDesc} title="Service telemetry" description="Resource utilization across active services." rowHeader="Service identifier" defaultPageSize={5} defaultSelection={{rowId:"svc-gateway-02",columnId:"cpu"}} toolbarEnd={<span className="demo-live"><i/>Sample telemetry</span>}/>
+    <header className="demo-header"><div className="demo-brand"><span className="demo-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 8h7l3 3-3 3H2zM15 5l3-3v20h-3V5z" stroke="currentColor" strokeLinejoin="round"/><path d="M12 11h3V5" stroke="currentColor" strokeWidth="1.25"/></svg></span><div>Cross-Axis <small>COMPONENT LAB</small></div></div><button className="demo-theme" onClick={()=>setDark(!dark)} aria-label={dark?"Switch to light theme":"Switch to dark theme"}>{dark?<Sun size={17}/>:<Moon size={17}/>}</button></header>
+    <main className="demo-main"><div className="demo-intro"><h1>Cross-Axis Table</h1><p>Select a cell to trace its row and column. Hover over another cell to preview its relationship.</p></div>
+      <CrossAxisTable data={data} columns={columns} getRowId={getId} getRowLabel={getLabel} getRowDescription={getDesc} title="Service telemetry" description="CPU, memory, latency and health by service." rowHeader="Service identifier" defaultPageSize={5} defaultSelection={{rowId:"svc-gateway-02",columnId:"cpu"}} toolbarEnd={<span className="demo-live">Sample data</span>}/>
       <div className="demo-hint"><span>Keyboard navigation</span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><span>Move</span><kbd>Enter</kbd><span>Select</span><kbd>Esc</kbd><span>Clear</span></div>
     </main></div>
 }

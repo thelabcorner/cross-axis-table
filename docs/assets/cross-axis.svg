@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Cross-Axis Table</title>
+  <desc id="desc">Five service rows and four metric columns. A routed line connects API gateway to its selected latency of 42.6 milliseconds.</desc>
+  <style>
+    text {font-family:Inter,Arial,sans-serif;fill:#fafafa}
+    .mono {font-family:ui-monospace,Consolas,monospace}
+    .tiny {font-size:11px}.small {font-size:12px}.muted {fill:#a1a1aa}
+    .name {font-size:15px;font-weight:600}.label {font-size:11px;font-weight:700;letter-spacing:1.1px}
+    .value {font-size:17px;font-weight:600}
+    .signal {stroke-dasharray:16 584;animation:trace 3.6s linear infinite}
+    @keyframes trace {from {stroke-dashoffset:600} to {stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce) {.signal {animation:none;opacity:0}}
+  </style>
+  <rect width="1200" height="600" rx="12" fill="#09090b"/>
+  <rect x="1" y="1" width="1198" height="598" rx="11" fill="none" stroke="#27272a" stroke-width="2"/>
+  <g transform="translate(65 36)" fill="none" stroke="#fafafa" stroke-linejoin="round" stroke-width="1.6">
+    <path d="M0 8H28L39 19 28 30H0Z M57 0L46 11 57 22H69V0Z M57 22H69V39H57Z M39 19H46V11"/>
+    <circle cx="46" cy="19" r="2.6" fill="#09090b"/>
+  </g>
+  <text x="152" y="66" font-size="34" font-weight="700" letter-spacing="-1.5">Cross-Axis</text>
+  <text x="1135" y="53" text-anchor="end" class="mono small muted">REACT / TYPESCRIPT</text>
+  <text x="1135" y="72" text-anchor="end" class="mono tiny muted">TANSTACK TABLE</text>
+  <path d="M65 98H1135" stroke="#27272a"/>
+  <text x="65" y="183" class="label muted">SERVICE IDENTIFIER</text>
+  <text x="65" y="201" class="mono tiny muted">05 ROWS</text>
+  <text x="1135" y="124" text-anchor="end" class="mono tiny muted">04 DIMENSIONS</text>
+  <path d="M416 242V466" stroke="#52525b" stroke-dasharray="3 5"/>
+  <g><path d="M71 218 H366 L385 242 L366 266 H71 Q65 266 65 260 V224 Q65 218 71 218Z" fill="#18181b" stroke="#3f3f46"/><text x="81" y="239" class="mono small muted">01</text><text x="112" y="238" class="name">Auth service</text><text x="112" y="254" class="mono tiny muted">svc-auth-01</text><path d="M385 242 H416" stroke="#3f3f46"/></g>
+  <g><path d="M71 274 H366 L385 298 L366 322 H71 Q65 322 65 316 V280 Q65 274 71 274Z" fill="#27272a" stroke="#a1a1aa"/><text x="81" y="295" class="mono small muted">02</text><text x="112" y="294" class="name">API gateway</text><text x="112" y="310" class="mono tiny muted">svc-gateway-02</text><path d="M385 298 H416" stroke="#d4d4d8"/></g>
+  <g><path d="M71 330 H366 L385 354 L366 378 H71 Q65 378 65 372 V336 Q65 330 71 330Z" fill="#18181b" stroke="#3f3f46"/><text x="81" y="351" class="mono small muted">03</text><text x="112" y="350" class="name">Database</text><text x="112" y="366" class="mono tiny muted">svc-db-03</text><path d="M385 354 H416" stroke="#3f3f46"/></g>
+  <g><path d="M71 386 H366 L385 410 L366 434 H71 Q65 434 65 428 V392 Q65 386 71 386Z" fill="#18181b" stroke="#3f3f46"/><text x="81" y="407" class="mono small muted">04</text><text x="112" y="406" class="name">Worker pool</text><text x="112" y="422" class="mono tiny muted">svc-worker-04</text><path d="M385 410 H416" stroke="#3f3f46"/></g>
+  <g><path d="M71 442 H366 L385 466 L366 490 H71 Q65 490 65 484 V448 Q65 442 71 442Z" fill="#18181b" stroke="#3f3f46"/><text x="81" y="463" class="mono small muted">05</text><text x="112" y="462" class="name">Cache layer</text><text x="112" y="478" class="mono tiny muted">svc-cache-05</text><path d="M385 466 H416" stroke="#3f3f46"/></g>
+  <g>
+    <rect x="453" y="157" width="155" height="341" rx="7" fill="#111113" stroke="#3f3f46"/>
+    <path d="M460 157 H601 Q608 157 608 164 V210 H453 V164 Q453 157 460 157Z" fill="#18181b" stroke="#3f3f46"/>
+    <path d="M453 172 L440 183 L453 194Z" fill="#18181b" stroke="#3f3f46" stroke-linejoin="round"/>
+    <text x="466" y="179" class="label">CPU</text><text x="466" y="195" class="mono tiny muted">%</text>
+    <rect x="454" y="218" width="153" height="55" fill="#111113"/><path d="M454 218 H607" stroke="#27272a"/><text x="466" y="244" class="mono value">12.4</text><rect x="466" y="254" width="128" height="3" rx="1.5" fill="#27272a"/><rect x="466" y="254" width="15.9" height="3" rx="1.5" fill="#71717a"/>
+    <rect x="454" y="274" width="153" height="55" fill="#1c1c20"/><path d="M454 274 H607" stroke="#27272a"/><text x="466" y="300" class="mono value">64.8</text><rect x="466" y="310" width="128" height="3" rx="1.5" fill="#27272a"/><rect x="466" y="310" width="82.9" height="3" rx="1.5" fill="#d4d4d8"/>
+    <rect x="454" y="330" width="153" height="55" fill="#111113"/><path d="M454 330 H607" stroke="#27272a"/><text x="466" y="356" class="mono value">38.2</text><rect x="466" y="366" width="128" height="3" rx="1.5" fill="#27272a"/><rect x="466" y="366" width="48.9" height="3" rx="1.5" fill="#71717a"/>
+    <rect x="454" y="386" width="153" height="55" fill="#111113"/><path d="M454 386 H607" stroke="#27272a"/><text x="466" y="412" class="mono value">24.6</text><rect x="466" y="422" width="128" height="3" rx="1.5" fill="#27272a"/><rect x="466" y="422" width="31.5" height="3" rx="1.5" fill="#71717a"/>
+    <rect x="454" y="442" width="153" height="55" fill="#111113"/><path d="M454 442 H607" stroke="#27272a"/><text x="466" y="468" class="mono value">8.1</text><rect x="466" y="478" width="128" height="3" rx="1.5" fill="#27272a"/><rect x="466" y="478" width="10.4" height="3" rx="1.5" fill="#71717a"/>
+  </g>
+  <g>
+    <rect x="624" y="157" width="155" height="341" rx="7" fill="#111113" stroke="#3f3f46"/>
+    <path d="M631 157 H772 Q779 157 779 164 V210 H624 V164 Q624 157 631 157Z" fill="#18181b" stroke="#3f3f46"/>
+    <path d="M624 172 L611 183 L624 194Z" fill="#18181b" stroke="#3f3f46" stroke-linejoin="round"/>
+    <text x="637" y="179" class="label">MEMORY</text><text x="637" y="195" class="mono tiny muted">GiB</text>
+    <rect x="625" y="218" width="153" height="55" fill="#111113"/><path d="M625 218 H778" stroke="#27272a"/><text x="637" y="244" class="mono value">0.82</text>
+    <rect x="625" y="274" width="153" height="55" fill="#1c1c20"/><path d="M625 274 H778" stroke="#27272a"/><text x="637" y="300" class="mono value">2.14</text>
+    <rect x="625" y="330" width="153" height="55" fill="#111113"/><path d="M625 330 H778" stroke="#27272a"/><text x="637" y="356" class="mono value">8.42</text>
+    <rect x="625" y="386" width="153" height="55" fill="#111113"/><path d="M625 386 H778" stroke="#27272a"/><text x="637" y="412" class="mono value">4.16</text>
+    <rect x="625" y="442" width="153" height="55" fill="#111113"/><path d="M625 442 H778" stroke="#27272a"/><text x="637" y="468" class="mono value">1.28</text>
+  </g>
+  <g>
+    <rect x="795" y="157" width="155" height="341" rx="7" fill="#111113" stroke="#a1a1aa"/>
+    <path d="M802 157 H943 Q950 157 950 164 V210 H795 V164 Q795 157 802 157Z" fill="#27272a" stroke="#a1a1aa"/>
+    <path d="M795 172 L782 183 L795 194Z" fill="#27272a" stroke="#d4d4d8" stroke-linejoin="round"/>
+    <text x="808" y="179" class="label">LATENCY</text><text x="808" y="195" class="mono tiny muted">ms</text>
+    <rect x="796" y="218" width="153" height="55" fill="#1c1c20"/><path d="M796 218 H949" stroke="#27272a"/><text x="808" y="244" class="mono value">18.2</text>
+    <rect x="796" y="274" width="153" height="55" fill="#303036"/><path d="M796 274 H949" stroke="#27272a"/><rect x="797" y="275" width="151" height="53" rx="3" fill="none" stroke="#fafafa" stroke-width="1.5"/><text x="808" y="300" class="mono value">42.6</text>
+    <rect x="796" y="330" width="153" height="55" fill="#1c1c20"/><path d="M796 330 H949" stroke="#27272a"/><text x="808" y="356" class="mono value">12.8</text>
+    <rect x="796" y="386" width="153" height="55" fill="#1c1c20"/><path d="M796 386 H949" stroke="#27272a"/><text x="808" y="412" class="mono value">28.4</text>
+    <rect x="796" y="442" width="153" height="55" fill="#1c1c20"/><path d="M796 442 H949" stroke="#27272a"/><text x="808" y="468" class="mono value">2.1</text>
+  </g>
+  <g>
+    <rect x="966" y="157" width="155" height="341" rx="7" fill="#111113" stroke="#3f3f46"/>
+    <path d="M973 157 H1114 Q1121 157 1121 164 V210 H966 V164 Q966 157 973 157Z" fill="#18181b" stroke="#3f3f46"/>
+    <path d="M966 172 L953 183 L966 194Z" fill="#18181b" stroke="#3f3f46" stroke-linejoin="round"/>
+    <text x="979" y="179" class="label">HEALTH</text><text x="979" y="195" class="mono tiny muted">state</text>
+    <rect x="967" y="218" width="153" height="55" fill="#111113"/><path d="M967 218 H1120" stroke="#27272a"/><circle cx="982" cy="245" r="3" fill="#22c55e"/><text x="993" y="249" class="small">Healthy</text>
+    <rect x="967" y="274" width="153" height="55" fill="#1c1c20"/><path d="M967 274 H1120" stroke="#27272a"/><circle cx="982" cy="301" r="3" fill="#d97706"/><text x="993" y="305" class="small">Elevated</text>
+    <rect x="967" y="330" width="153" height="55" fill="#111113"/><path d="M967 330 H1120" stroke="#27272a"/><circle cx="982" cy="357" r="3" fill="#22c55e"/><text x="993" y="361" class="small">Healthy</text>
+    <rect x="967" y="386" width="153" height="55" fill="#111113"/><path d="M967 386 H1120" stroke="#27272a"/><circle cx="982" cy="413" r="3" fill="#22c55e"/><text x="993" y="417" class="small">Healthy</text>
+    <rect x="967" y="442" width="153" height="55" fill="#111113"/><path d="M967 442 H1120" stroke="#27272a"/><circle cx="982" cy="469" r="3" fill="#22c55e"/><text x="993" y="473" class="small">Healthy</text>
+  </g>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M385 298H416V137H782V183" stroke="#a1a1aa" stroke-width="1.5"/>
+    <path d="M385 298H416V137H782V183" stroke="#fff" stroke-width="2.5" class="signal" pathLength="600"/>
+    <circle cx="385" cy="298" r="3.5" fill="#09090b" stroke="#fafafa" stroke-width="1.5"/>
+    <circle cx="782" cy="183" r="3.5" fill="#09090b" stroke="#fafafa" stroke-width="1.5"/>
+  </g>
+  <path d="M65 527H1135" stroke="#27272a"/>
+  <text x="65" y="557" class="label muted">INTERSECTION</text>
+  <rect x="177" y="537" width="117" height="30" rx="5" fill="#18181b" stroke="#3f3f46"/>
+  <text x="235.5" y="556" class="small" text-anchor="middle">API gateway</text>
+  <text x="308" y="556" class="small muted">×</text>
+  <rect x="329" y="537" width="83" height="30" rx="5" fill="#18181b" stroke="#3f3f46"/>
+  <text x="370.5" y="556" text-anchor="middle" class="small">Latency</text>
+  <text x="431" y="557" class="mono value">42.6 ms</text>
+  <text x="1135" y="556" text-anchor="end" class="mono tiny muted">ROW 02 / COLUMN 03</text>
+</svg>
